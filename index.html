@@ -1,231 +1,256 @@
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- ESTA ES LA ETIQUETA CLAVE PARA QUE SE ADAPTE A CELULARES -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidades Pedagógicas II Semestre 2026</title>
 
-<style>
-    /* =========================================
-       ESTILOS DEL CONTENEDOR (AISLAMIENTO)
-       ========================================= */
-    #app-repositorio {
-        /* Variables */
-        --bg-body: #f4f6f9;
-        --text-main: #333333;
-        --text-muted: #6c757d;
-        --card-bg: #ffffff;
-        --card-border: #dee2e6;
-        --section-bg: #ffffff;
-        --header-gradient: linear-gradient(135deg, #0059a6 0%, #0059a6 100%);
-        --shadow-color: rgba(0,0,0,0.1);
-        --scroll-track: #121212;
-        --scroll-thumb: #444444;
-        --scroll-thumb-hover: #666666;
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-        /* FORZAR ESTILOS BASE */
-        background-color: var(--bg-body) !important;
-        color: var(--text-main) !important;
-        font-family: 'Inter', sans-serif !important;
-        font-size: 16px !important;
-        line-height: 1.5 !important;
-        text-align: left !important;
-        padding: 5px; 
-        border-radius: 8px;
-        width: 100%;
-        position: relative;
-        overflow: hidden;
-    }
+    <style>
+        /* =========================================
+           ESTILOS DEL CONTENEDOR (AISLAMIENTO)
+           ========================================= */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9; /* Color base del fondo para los bordes del body */
+        }
 
-    #app-repositorio.dark-mode {
-        --bg-body: #121212;
-        --text-main: #e0e0e0;
-        --text-muted: #a0a0a0;
-        --card-bg: #1e1e1e;
-        --card-border: #333333;
-        --section-bg: #1e1e1e;
-        --header-gradient: linear-gradient(135deg, #06357a 0%, #031b40 100%);
-        --shadow-color: rgba(0,0,0,0.5);
-    }
+        #app-repositorio {
+            /* Variables */
+            --bg-body: #f4f6f9;
+            --text-main: #333333;
+            --text-muted: #6c757d;
+            --card-bg: #ffffff;
+            --card-border: #dee2e6;
+            --section-bg: #ffffff;
+            --header-gradient: linear-gradient(135deg, #0059a6 0%, #0059a6 100%);
+            --shadow-color: rgba(0,0,0,0.1);
+            --scroll-track: #121212;
+            --scroll-thumb: #444444;
+            --scroll-thumb-hover: #666666;
 
-    /* =========================================
-       CORRECCIÓN DE TEXTO
-       ========================================= */
-    #app-repositorio h1, #app-repositorio h2, #app-repositorio h3, 
-    #app-repositorio h4, #app-repositorio h5, #app-repositorio h6,
-    #app-repositorio .h1, #app-repositorio .h2, #app-repositorio .h3, 
-    #app-repositorio .h4, #app-repositorio .h5, #app-repositorio .h6 {
-        font-family: 'Inter', sans-serif !important;
-        text-transform: none !important; 
-        letter-spacing: normal !important; 
-        color: var(--text-main) !important;
-        margin-top: 0 !important;
-    }
+            /* FORZAR ESTILOS BASE */
+            background-color: var(--bg-body) !important;
+            color: var(--text-main) !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.5 !important;
+            text-align: left !important;
+            padding: 5px; 
+            border-radius: 8px;
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden; /* Evitar scroll horizontal en móviles */
+        }
 
-    #app-repositorio .doc-card h5 {
-        font-weight: 700 !important; 
-        font-size: 1.3rem !important;
-        margin-bottom: 0.5rem !important;
-        line-height: 1.3 !important;
-    }
+        #app-repositorio.dark-mode {
+            --bg-body: #121212;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --card-bg: #1e1e1e;
+            --card-border: #333333;
+            --section-bg: #1e1e1e;
+            --header-gradient: linear-gradient(135deg, #06357a 0%, #031b40 100%);
+            --shadow-color: rgba(0,0,0,0.5);
+        }
 
-    #app-repositorio p, #app-repositorio a, #app-repositorio span, 
-    #app-repositorio button, #app-repositorio input, #app-repositorio small,
-    #app-repositorio div, #app-repositorio li {
-        font-family: 'Inter', sans-serif !important;
-        text-transform: none !important;
-        letter-spacing: normal !important;
-    }
+        /* =========================================
+           CORRECCIÓN DE TEXTO
+           ========================================= */
+        #app-repositorio h1, #app-repositorio h2, #app-repositorio h3, 
+        #app-repositorio h4, #app-repositorio h5, #app-repositorio h6 {
+            font-family: 'Inter', sans-serif !important;
+            text-transform: none !important; 
+            letter-spacing: normal !important; 
+            color: var(--text-main) !important;
+            margin-top: 0 !important;
+        }
 
-    /* Header */
-    #app-repositorio .hero-header {
-        background: var(--header-gradient) !important;
-        color: white !important;
-        padding: 3rem 0;
-        margin-bottom: 2rem;
-        border-radius: 20px;
-        position: relative;
-    }
-    
-    #app-repositorio .hero-header h1 {
-        color: white !important; 
-    }
+        #app-repositorio .doc-card h5 {
+            font-weight: 700 !important; 
+            font-size: 1.2rem !important; /* Ligeramente más pequeño para móviles */
+            margin-bottom: 0.5rem !important;
+            line-height: 1.3 !important;
+        }
 
-    /* =========================================
-       NUEVO: CONTROLES DE CABECERA (Agrupación)
-       ========================================= */
-    #app-repositorio .header-controls {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        display: flex;
-        gap: 10px; /* Espaciado entre botones */
-        z-index: 10;
-    }
+        #app-repositorio p, #app-repositorio a, #app-repositorio span, 
+        #app-repositorio button, #app-repositorio input, #app-repositorio small,
+        #app-repositorio div, #app-repositorio li {
+            font-family: 'Inter', sans-serif !important;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+        }
 
-    #app-repositorio .header-btn {
-        background: rgba(255, 255, 255, 0.2);
-        border: none;
-        color: white;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+        /* Header */
+        #app-repositorio .hero-header {
+            background: var(--header-gradient) !important;
+            color: white !important;
+            /* Aumenté el padding top para que los botones flotantes no tapen el texto en móviles */
+            padding: 4.5rem 1rem 2rem 1rem;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        #app-repositorio .hero-header h1 {
+            color: white !important; 
+            font-size: 1.8rem; /* Ajuste responsive del título principal */
+        }
+        
+        @media (min-width: 768px) {
+            #app-repositorio .hero-header h1 { font-size: 2.5rem; }
+            #app-repositorio .hero-header { padding: 4rem 2rem 3rem 2rem; }
+        }
 
-    #app-repositorio .header-btn:hover {
-        background: rgba(255, 255, 255, 0.4);
-        transform: translateY(-2px); /* Pequeño efecto de elevación al pasar el mouse */
-    }
+        /* =========================================
+           CONTROLES DE CABECERA
+           ========================================= */
+        #app-repositorio .header-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px; /* Espaciado entre botones */
+            z-index: 10;
+        }
 
-    /* Rotación para el botón de actualizar */
-    #app-repositorio .header-btn:active .bi-arrow-clockwise {
-        transform: rotate(180deg);
-        transition: transform 0.2s ease;
-    }
+        #app-repositorio .header-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 44px; /* Aumentado a 44px (tamaño táctil estándar de Apple/Google) */
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
 
-    /* Tarjetas */
-    #app-repositorio .doc-card {
-        background: var(--card-bg) !important;
-        border: 1px solid var(--card-border) !important;
-        border-radius: 12px;
-        transition: all 0.3s ease;
-        height: 100%;
-        text-align: left; 
-    }
-    #app-repositorio .doc-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px var(--shadow-color) !important;
-        border-color: #0d6efd !important;
-    }
+        #app-repositorio .header-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
 
-    #app-repositorio .text-muted { color: var(--text-muted) !important; opacity: 1 !important; }
+        #app-repositorio .header-btn:active .bi-arrow-clockwise {
+            transform: rotate(180deg);
+            transition: transform 0.2s ease;
+        }
 
-    /* Iconos */
-    #app-repositorio .icon-box {
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        margin-bottom: 1rem;
-    }
-    #app-repositorio .primary-icon { background-color: rgba(13, 110, 253, 0.1); color: #0d6efd; }
-    
-    #app-repositorio .secondary-icon { 
-        background-color: var(--bg-body); 
-        color: var(--text-muted); 
-        border: 1px solid var(--card-border);
-    }
+        /* Tarjetas */
+        #app-repositorio .doc-card {
+            background: var(--card-bg) !important;
+            border: 1px solid var(--card-border) !important;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            height: 100%;
+            text-align: left; 
+        }
+        #app-repositorio .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-color) !important;
+            border-color: #0d6efd !important;
+        }
 
-    /* Sección Secundaria */
-    #app-repositorio .secondary-section {
-        background-color: var(--section-bg) !important;
-        padding: 2rem;
-        border-radius: 15px;
-        box-shadow: 0 2px 10px var(--shadow-color);
-        border: 1px solid var(--card-border);
-    }
+        #app-repositorio .text-muted { color: var(--text-muted) !important; opacity: 1 !important; }
 
-    /* Buscador */
-    #app-repositorio .search-container { position: relative; }
-    #app-repositorio .search-icon {
-        position: absolute;
-        left: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--text-muted);
-    }
-    #app-repositorio .form-control-search {
-        padding-left: 40px;
-        border-radius: 25px;
-        border: 1px solid var(--card-border);
-        background-color: var(--bg-body) !important;
-        color: var(--text-main) !important;
-    }
-    
-    /* Footer interno */
-    #app-repositorio footer p {
-        color: var(--text-muted) !important;
-        font-size: 0.9rem;
-    }
+        /* Iconos */
+        #app-repositorio .icon-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        #app-repositorio .primary-icon { background-color: rgba(13, 110, 253, 0.1); color: #0d6efd; }
+        
+        #app-repositorio .secondary-icon { 
+            background-color: var(--bg-body); 
+            color: var(--text-muted); 
+            border: 1px solid var(--card-border);
+        }
 
-    /* EFECTO DE PARPADEO */
-    @keyframes parpadeo {
-        0% { transform: scaleY(1); }
-        50% { transform: scaleY(0.1); } 
-        100% { transform: scaleY(1); }
-    }
+        /* Sección Secundaria */
+        #app-repositorio .secondary-section {
+            background-color: var(--section-bg) !important;
+            padding: 1.5rem; /* Reducido para móviles */
+            border-radius: 15px;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            border: 1px solid var(--card-border);
+        }
+        
+        @media (min-width: 768px) {
+            #app-repositorio .secondary-section { padding: 2rem; }
+        }
 
-    #app-repositorio .bi-eye {
-        display: inline-block !important; 
-        transform-origin: center !important; 
-    }
+        /* Buscador */
+        #app-repositorio .search-container { position: relative; width: 100%; }
+        #app-repositorio .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        #app-repositorio .form-control-search {
+            padding-left: 40px;
+            border-radius: 25px;
+            border: 1px solid var(--card-border);
+            background-color: var(--bg-body) !important;
+            color: var(--text-main) !important;
+            height: 48px; /* Más alto para facilitar el toque en móviles */
+        }
+        
+        /* Footer interno */
+        #app-repositorio footer p {
+            color: var(--text-muted) !important;
+            font-size: 0.9rem;
+        }
 
-    #app-repositorio .btn:hover .bi-eye {
-        animation: parpadeo 0.35s ease-in-out;
-    }
+        /* EFECTO DE PARPADEO */
+        @keyframes parpadeo {
+            0% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); } 
+            100% { transform: scaleY(1); }
+        }
 
-    /* =========================================
-       BOTONES CIRCULARES PERFECTOS
-       ========================================= */
-    #app-repositorio .btn-circle {
-        width: 35px; /* Mismo ancho */
-        height: 35px; /* Mismo alto */
-        padding: 0 !important; /* Quitamos el relleno rectangular de Bootstrap */
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50% !important;
-        flex-shrink: 0;
-    }
-</style>
+        #app-repositorio .bi-eye {
+            display: inline-block !important; 
+            transform-origin: center !important; 
+        }
+
+        #app-repositorio .btn:hover .bi-eye {
+            animation: parpadeo 0.35s ease-in-out;
+        }
+
+        /* BOTONES CIRCULARES PERFECTOS */
+        #app-repositorio .btn-circle {
+            width: 38px; /* Un poquito más grandes para móviles */
+            height: 38px; 
+            padding: 0 !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50% !important;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
 
 <div id="app-repositorio">
 
-    <header class="hero-header text-center">
+    <header class="hero-header text-center mx-2 mx-md-0">
         <!-- Grupo de botones de cabecera -->
         <div class="header-controls">
             <button class="header-btn" id="refreshBtn" title="Actualizar documentos recientes">
@@ -238,16 +263,16 @@
 
         <div class="container">
             <h1 class="fw-bold mb-2"><i class="bi bi-folder2-open"></i> Unidades Pedagógicas II Semestre 2026</h1>
-            <p class="opacity-75 text-white">Acceso a todas las unidades pedagógicas del año 2026</p>
+            <p class="opacity-75 text-white mb-0">Acceso a todas las unidades pedagógicas del año 2026</p>
         </div>
     </header>
 
     <div class="container pb-5">
 
         <section class="mb-5">
-            <div class="d-flex align-items-center mb-4">
-                <h3 class="fw-bold m-0"><i class="bi bi-star-fill text-warning me-2"></i>Primaria Regular II Semestre</h3>
-                <span class="badge bg-primary ms-3">Prioridad Alta</span>
+            <div class="d-flex align-items-center mb-4 flex-wrap gap-2">
+                <h3 class="fw-bold m-0 fs-4"><i class="bi bi-star-fill text-warning me-2"></i>Primaria Regular II Semestre</h3>
+                <span class="badge bg-primary">Prioridad Alta</span>
             </div>
             
             <div class="row g-4" id="primary-docs-container"></div>
@@ -257,17 +282,17 @@
 
         <section class="secondary-section">
             <div class="row mb-4 align-items-center">
-                <div class="col-lg-4 mb-3 mb-lg-0">
+                <div class="col-lg-4 mb-3 mb-lg-0 text-center text-lg-start">
                     <h3 class="fw-bold m-0">Secundaria Regular</h3>
                     <small class="text-muted">Documentación completa</small>
                 </div>
 
-                <div class="col-lg-8 d-flex flex-column flex-md-row justify-content-lg-end gap-2">
+                <div class="col-lg-8 d-flex flex-column flex-md-row justify-content-lg-end gap-3">
                     <div class="search-container flex-grow-1" style="max-width: 100%;">
                         <i class="bi bi-search search-icon"></i>
                         <input type="text" id="searchInput" class="form-control form-control-search" placeholder="Buscar documento...">
                     </div>
-                     <a href="https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/UP-Secundaria_II_Semestre.zip" target="_blank" class="btn btn-outline-primary d-flex align-items-center justify-content-center text-nowrap">
+                     <a href="https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/UP-Secundaria_II_Semestre.zip" target="_blank" class="btn btn-outline-primary d-flex align-items-center justify-content-center text-nowrap py-2">
                         <i class="bi bi-file-earmark-zip-fill me-2"></i>Descargar Todo  (.zip)
                     </a>
                 </div>
@@ -284,7 +309,7 @@
     </div>
 
     <footer class="text-center py-4">
-        <p>&copy; 2026 Nicaragua Educa. Todos los derechos reservados.</p>
+        <p class="mb-0">&copy; 2026 Nicaragua Educa. Todos los derechos reservados.</p>
     </footer>
 
 </div> 
@@ -292,60 +317,32 @@
 <script>
        // ================= DATOS =================
         const docsPrimarios = [
-            
              { titulo: "I UP Primaria Regular", desc: "Unidad Pedagógica de Primaria Regular",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/I-UNIDAD-PEDAGOGICA-2DO-SEMESTRE.pdf" },
-             
             { titulo: "II UP Primaria Regular", desc: "Unidad Pedagógica de Primaria Regular",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/II-UNIDAD-PEDAGOGICA-2do-SEMESTRE.pdf" },
-            
             { titulo: "III UP Primaria Regular", desc: "Unidad Pedagógica de Primaria Regular",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/III-UNIDAD-PEDAGOGICA-2DO-SEMESTRE.pdf" },
-            
         ];
 
         const docsSecundarios = [
-            
-           
             { titulo: "IV UP Leng y Lit", desc: "Unidad Pedagógica de Lengua y Literatura",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-Lengua-y-Literatura-II-SEMESTRE.pdf" },
-
             { titulo: "IV UP TAC", desc: "Unidad Pedagógica de Taller de Arte y Cultura",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-TAC-II-SEMESTRE.pdf" },
-
             { titulo: "IV UP EEFF", desc: "Unidad Pedagógica de Educación Física",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-EFPD-II-SEMESTRE.pdf" },
-
             { titulo: "IV UP AEP", desc: "Unidad Pedagógica de Aprende, emprende y prospera",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-AEP-II-SEMESTRE.pdf" },
-
             { titulo: "IV UP CCNN", desc: "Unidad Pedagógica de Ciencias Naturales",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-CCNN-II-SEMESTRE.pdf" },
-
             { titulo: "IV UP CCSS", desc: "Unidad Pedagógica de Ciencias Sociales",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-CCSS-II-SEMESTRE.pdf" },
-
             { titulo: "IV UP INGLÉS", desc: "Unidad Pedagógica de Inglés",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-INGLES-II-SEMESTRE.pdf" },
-            
-             { titulo: "IV UP CREVAL", desc: "Unidad Pedagógica de Creciendo en valores",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-CREVAL-II-SEMESTRE_V2.pdf" },
-
-              { titulo: "IV UP Derecho y dignidad de las mujeres", desc: "Unidad Pedagógica de derecho y dignidad de las mujeres",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-DYDM-II-SEMESTRE.pdf" },
-
-              { titulo: "V UP Derecho y dignidad de las mujeres", desc: "Unidad Pedagógica de derecho y dignidad de las mujeres",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-DYDM-II-SEMESTRE.pdf" },
-              
-              { titulo: "V UP CREVAL", desc: "Unidad Pedagógica de Creciendo en valores",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-CREVAL-II-SEMESTRE.pdf" },
-            
-            
+            { titulo: "IV UP CREVAL", desc: "Unidad Pedagógica de Creciendo en valores",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-CREVAL-II-SEMESTRE_V2.pdf" },
+            { titulo: "IV UP Derecho y dignidad de las mujeres", desc: "Unidad Pedagógica de derecho y dignidad de las mujeres",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/IV-UP-DYDM-II-SEMESTRE.pdf" },
+            { titulo: "V UP Derecho y dignidad de las mujeres", desc: "Unidad Pedagógica de derecho y dignidad de las mujeres",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-DYDM-II-SEMESTRE.pdf" },
+            { titulo: "V UP CREVAL", desc: "Unidad Pedagógica de Creciendo en valores",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-CREVAL-II-SEMESTRE.pdf" },
             { titulo: "V UP Física", desc: "Unidad Pedagógica de Física",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-FISICA-II-SEMESTRE.pdf" },
-
             { titulo: "V UP AEP", desc: "Unidad Pedagógica de Aprende, emprende y prospera",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-AEP-II-SEMESTRE_V2.pdf" },
-
             { titulo: "V UP Biología", desc: "Unidad Pedagógica de Biología",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-Biologia-II-SEMESTRE.pdf" },
-           
-         
             { titulo: "V UP EEFF", desc: "Unidad Pedagógica de Educación Física",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-EFPD-II-SEMESTRE.pdf" },
-
             { titulo: "V UP Leng y Lit", desc: "Unidad Pedagógica de Lengua y Literatura",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-Lengua-y-Literatura-II-SEMESTRE.pdf" },
-
             { titulo: "V UP Química", desc: "Unidad Pedagógica de Química",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-QUIMICA-II-SEMESTRE.pdf" },
-
             { titulo: "V UP CCSS", desc: "Unidad Pedagógica de Ciencias Sociales",fecha: "Jul 2026", url: "https://nicaraguaeduca.mined.gob.ni/wp-content/uploads/2026/07/V-UP-CCSS-II-SEMESTRE.pdf" },
-            
-            
         ];
 
-    // ================= RENDERIZADO =================
     const appContainer = document.getElementById('app-repositorio');
     const containerPrimario = appContainer.querySelector('#primary-docs-container');
     const containerSecundario = appContainer.querySelector('#secondary-docs-container');
@@ -397,7 +394,7 @@
 
         filtrados.forEach(doc => {
             html += `
-            <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="col-xl-3 col-md-4 col-sm-6 col-12">
                 <div class="doc-card p-3 d-flex align-items-center border">
                     <div class="icon-box secondary-icon fs-4 me-3 flex-shrink-0" style="width:40px; height:40px; margin-bottom:0;">
                         <i class="bi bi-file-earmark-text"></i>
@@ -407,12 +404,12 @@
                         <h6 class="mb-0 text-dark text-truncate fw-semibold" title="${doc.desc}">
                             ${doc.titulo}
                         </h6>
-                        <small class="text-muted text-truncate d-block" style="font-size: 0.7rem; max-width: 100%;">
+                        <small class="text-muted text-truncate d-block" style="font-size: 0.75rem; max-width: 100%;">
                             ${doc.desc}
                         </small>
                     </div>
                     
-                    <div class="d-flex ms-2 gap-2"> <!-- Cambié gap-1 por gap-2 para que respiren mejor -->
+                    <div class="d-flex ms-2 gap-2 flex-shrink-0">
                         <a href="${doc.url}" target="_blank" class="btn btn-outline-primary btn-circle" title="Ver Documento">
                             <i class="bi bi-eye"></i>
                         </a>
@@ -427,8 +424,6 @@
     }
 
     searchInput.addEventListener('input', (e) => renderSecundarios(e.target.value));
-
-    // ================= FUNCIONALIDADES HEADER =================
     
     // 1. Modo Oscuro
     const themeToggle = document.getElementById('themeToggle');
@@ -466,14 +461,14 @@
     // 2. Botón de Actualizar (Cache Busting)
     const refreshBtn = document.getElementById('refreshBtn');
     refreshBtn.addEventListener('click', () => {
-        // Obtenemos la URL actual
         const currentUrl = new URL(window.location.href);
-        // Añadimos o actualizamos el parámetro 'v' con un timestamp exacto (milisegundos)
         currentUrl.searchParams.set('v', new Date().getTime());
-        // Forzamos la redirección a esta URL "nueva", obligando al celular a pedir los datos sin caché
         window.location.href = currentUrl.toString();
     });
 
+    // Iniciar renderizado
     renderPrimarios();
     renderSecundarios();
 </script>
+</body>
+</html>
